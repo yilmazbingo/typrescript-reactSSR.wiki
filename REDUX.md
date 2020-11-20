@@ -20,7 +20,8 @@ After we populate the store on the server, we need to  pass it to the client ins
 
    On the browser, we pass this to the redux store as the inital state.
 
-`declare global {`
+```
+declare global {`
   `interface Window {`
     `INITIAL_STATE: any;`
   `}`
@@ -32,5 +33,6 @@ After we populate the store on the server, we need to  pass it to the client ins
   `reducers,`
   `window.INITIAL_STATE,`
   `applyMiddleware(...middlewares)`
-`);`
+`);
+```
 
