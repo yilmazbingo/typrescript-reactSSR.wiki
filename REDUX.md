@@ -16,7 +16,7 @@ After we populate the store on the server, we need to  pass it to the client ins
 
 `    <script> window.INITIAL_STATE=${serialize(store.getState())} </script>`
 
-    serialize is a function that takes a string and will escape script tags. React protect against xss attacks only components that react renders. but since we are getting this data from outside, we need to make sure that there is no executable code inside of it. 
+    serialize is a function that takes a string and will convert the "</>" around script tags to unicode equivalent. React protect against xss attacks only components that react renders. but since we are getting this data from outside, we need to make sure that there is no executable code inside of it. 
 
    On the browser, we pass this to the redux store as the inital state.
 
