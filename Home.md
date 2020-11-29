@@ -1,6 +1,6 @@
 Welcome to the typrescript-reactSSR wiki!
 The goal of this project is to create a ts-node-react-ssr boilerplate. 
-The most important thing for server-side apps, we should not send server specific code to the client. That is why this app two bundles, for client and server. We can import components from client side to server but we should never import anything from the server to client. Client bundle will be publicly available in "public" folder, so after we ship down the html template, client can make a second request to get the "client-bundle" so it can handle the events and navigation. 
+The most important thing for server-side apps, we should not send server specific code to the client. That is why this app has two bundles, for client and server. We can import components from client side to server but we should never import anything from the server to client. Client bundle will be publicly available in "public" folder, so after we ship down the html template, client can make a second request to get the "client-bundle" so it can handle the events and navigation. 
 
 `ReactDOM.hydrate(React.createElement(Home), document.getElementById("root"));`
 
@@ -16,7 +16,7 @@ StaticRouter will pass the incoming request path to the Browser via the `locatio
 
 In Routes component, under all other routes, we put NotFoundPage without 'path' prop. So if a user visits a route that is not specified in our app, it will see NotFoundPage with 200 status code. But, we need to send 404 status code from the server. 
 
-StaticRouter has "context" props which holds an object and it passes this object as a prop to the components that it renders. Its default value is empty object. 
+StaticRouter has "context" prop which holds an object and it passes this object as a prop to the components that it renders. Its default value is empty object. 
 ssr sounds scary but all we are doing is to write a function that returns html with data. in "helpers/renderer.ts" we have `renderer(req,store,context)`. We return this function in res.send()
 
 ```
